@@ -1,0 +1,92 @@
+# ==========================
+# Python
+# ==========================
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Python packages
+*.egg-info/
+dist/
+build/
+
+
+# ==========================
+# Django
+# ==========================
+
+# Local database (falls SQLite genutzt wird)
+db.sqlite3
+db.sqlite3-journal
+
+# Django secret files
+*.log
+
+# Django collected static files
+staticfiles/
+
+
+# ==========================
+# Environment Variables
+# ==========================
+
+.env
+.env.*
+!.env.example
+
+
+# ==========================
+# VS Code
+# ==========================
+
+.vscode/
+
+# ==========================
+# PyCharm
+# ==========================
+
+.idea/
+
+
+# ==========================
+# OS Dateien
+# ==========================
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+
+# ==========================
+# Docker
+# ==========================
+
+# Docker volumes / Daten
+postgres_data/
+*.pid
+
+
+# ==========================
+# Testing
+# ==========================
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+
+# ==========================
+# Jupyter
+# ==========================
+
+.ipynb_checkpoints/
