@@ -1,4 +1,4 @@
-Django>=5,<7
+Django>=5,<6
 psycopg[binary]>=3.1
 pillow>=10
 djangorestframework>=3.15
