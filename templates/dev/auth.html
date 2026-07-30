@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Auth Testing{% endblock %}
+
+{% block content %}
+<h1>Authentication & Profile Testing</h1>
+
+<div class="grid two-col">
+  <section class="card">
+    <h2>Register</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="register">
+      {{ register_form.as_p }}
+      <button type="submit">Register</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Login</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="login">
+      {{ login_form.as_p }}
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Refresh Token</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="refresh">
+      {{ refresh_form.as_p }}
+      <button type="submit">Refresh</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Logout</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="logout">
+      {{ logout_form.as_p }}
+      <button type="submit" class="danger">Logout</button>
+    </form>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Current Tokens</h2>
+  <label>Access token</label>
+  <textarea rows="4" readonly>{{ access_token }}</textarea>
+  <label>Refresh token</label>
+  <textarea rows="4" readonly>{{ refresh_token }}</textarea>
+</section>
+
+{% if user.is_authenticated %}
+  <div class="grid two-col">
+    <section class="card">
+      <h2>Me (Update)</h2>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update-profile">
+        {{ profile_form.as_p }}
+        <button type="submit">Update Profile</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Change Password</h2>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="change-password">
+        {{ change_password_form.as_p }}
+        <button type="submit">Change Password</button>
+      </form>
+    </section>
+  </div>
+{% else %}
+  <section class="card">
+    <p>Login to test profile update and password change actions.</p>
+  </section>
+{% endif %}
+{% endblock %}

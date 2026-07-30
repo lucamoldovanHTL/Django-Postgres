@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <a href="{% url 'dev-home' %}" class="brand">Django Dev Frontend</a>
+  <div class="nav-links">
+    <a href="{% url 'dev-auth' %}">Auth</a>
+    <a href="{% url 'dev-users' %}">Users</a>
+    <a href="{% url 'dev-resource' resource='subjects' %}">Subjects</a>
+    <a href="{% url 'dev-resource' resource='courses' %}">Courses</a>
+    <a href="{% url 'dev-resource' resource='notes' %}">Notes</a>
+    <a href="{% url 'dev-resource' resource='flashcards' %}">Flashcards</a>
+    <a href="{% url 'dev-resource' resource='quizzes' %}">Quizzes</a>
+    <a href="{% url 'dev-resource' resource='planner' %}">Planner</a>
+    <a href="{% url 'dev-resource' resource='progress' %}">Progress</a>
+    <a href="{% url 'dev-ai' %}">AI</a>
+  </div>
+</nav>

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Users Testing{% endblock %}
+
+{% block content %}
+<h1>Users (List / Retrieve / Update)</h1>
+
+<section class="card">
+  <form method="get" class="inline-form">
+    <label for="search">Search/filter</label>
+    <input id="search" type="text" name="q" value="{{ query }}" placeholder="username, email, name">
+    <button type="submit">Apply</button>
+    <a href="{% url 'dev-users' %}" class="button">Reset</a>
+  </form>
+</section>
+
+<section class="card">
+  <h2>{% if edit_mode %}Update User{% else %}Select a user to update{% endif %}</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="update">
+    <input type="hidden" name="object_id" value="{{ edit_id }}">
+    {{ form.as_p }}
+    <div class="row-buttons">
+      <button type="submit" {% if not edit_mode %}disabled{% endif %}>Update</button>
+      {% if edit_mode %}<a href="{% url 'dev-users' %}" class="button secondary">Cancel Edit</a>{% endif %}
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Users List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Username</th><th>Email</th><th>First Name</th><th>Last Name</th><th>Role</th><th>Active</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ row.id }}</td>
+          <td>{{ row.username }}</td>
+          <td>{{ row.email }}</td>
+          <td>{{ row.first_name }}</td>
+          <td>{{ row.last_name }}</td>
+          <td>{{ row.role }}</td>
+          <td>{{ row.is_active }}</td>
+          <td><a href="{% url 'dev-users' %}?edit={{ row.id }}" class="button small">Edit</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="8">No users found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

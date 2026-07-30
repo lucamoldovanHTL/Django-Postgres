@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Dev Frontend Home{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Development Frontend</h1>
+  <p>This temporary UI exposes backend features for manual testing.</p>
+  <ul>
+    <li>Use <strong>Auth</strong> first to register/login and obtain JWT tokens.</li>
+    <li>Use resource pages for CRUD and list/filter tests.</li>
+    <li>Use AI page to validate AI endpoint wiring and placeholder responses.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Available Pages</h2>
+  <div class="grid links-grid">
+    <a href="{% url 'dev-auth' %}" class="button">Auth</a>
+    <a href="{% url 'dev-users' %}" class="button">Users</a>
+    <a href="{% url 'dev-resource' resource='subjects' %}" class="button">Subjects</a>
+    <a href="{% url 'dev-resource' resource='courses' %}" class="button">Courses</a>
+    <a href="{% url 'dev-resource' resource='notes' %}" class="button">Notes</a>
+    <a href="{% url 'dev-resource' resource='flashcards' %}" class="button">Flashcards</a>
+    <a href="{% url 'dev-resource' resource='quizzes' %}" class="button">Quizzes</a>
+    <a href="{% url 'dev-resource' resource='planner' %}" class="button">Planner</a>
+    <a href="{% url 'dev-resource' resource='progress' %}" class="button">Progress</a>
+    <a href="{% url 'dev-ai' %}" class="button">AI</a>
+  </div>
+</section>
+{% endblock %}

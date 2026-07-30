@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ config.title }} Testing{% endblock %}
+
+{% block content %}
+<h1>{{ config.title }}</h1>
+
+<section class="card">
+  <form method="get" class="inline-form">
+    <label for="search">Search/filter</label>
+    <input id="search" type="text" name="q" value="{{ query }}" placeholder="Type to filter list">
+    <button type="submit">Apply</button>
+    <a href="{% url 'dev-resource' resource=resource %}" class="button">Reset</a>
+  </form>
+</section>
+
+<section class="card">
+  <h2>{% if edit_mode %}Update{% else %}Create{% endif %} {{ config.title|slice:":-1" }}</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="{% if edit_mode %}update{% else %}create{% endif %}">
+    <input type="hidden" name="object_id" value="{{ edit_id }}">
+    {{ form.as_p }}
+    <div class="row-buttons">
+      <button type="submit">{% if edit_mode %}Update{% else %}Create{% endif %}</button>
+      {% if edit_mode %}
+        <a href="{% url 'dev-resource' resource=resource %}" class="button secondary">Cancel Edit</a>
+      {% endif %}
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>{{ config.title }} List</h2>
+  <table>
+    <thead>
+      <tr>
+        {% for key, label in config.columns %}
+          <th>{{ label }}</th>
+        {% endfor %}
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          {% for cell in row.display %}
+            <td>{{ cell }}</td>
+          {% endfor %}
+          <td>
+            <a href="{% url 'dev-resource' resource=resource %}?edit={{ row.id }}" class="button small">Edit</a>
+            <form method="post" class="inline-delete confirm-delete-form">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="delete">
+              <input type="hidden" name="object_id" value="{{ row.id }}">
+              <button type="submit" class="danger small">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="{{ config.columns|length|add:1 }}">No entries found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
