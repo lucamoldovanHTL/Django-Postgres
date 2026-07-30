@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dev Frontend{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'dev/frontend.css' %}">
+</head>
+<body>
+  {% include 'components/navbar.html' %}
+  <main class="container">
+    {% include 'components/messages.html' %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include 'components/footer.html' %}
+  <script src="{% static 'dev/frontend.js' %}"></script>
+</body>
+</html>

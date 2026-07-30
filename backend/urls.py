@@ -17,6 +17,7 @@ urlpatterns = [
     path('api/planner/', include('planner.urls')),
     path('api/progress/', include('progress.urls')),
     path('api/ai/', include('ai.urls')),
+    path('', include('common.urls')),
 ]
 
 if settings.DEBUG:

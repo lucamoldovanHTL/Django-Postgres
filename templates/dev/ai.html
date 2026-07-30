@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Testing{% endblock %}
+
+{% block content %}
+<h1>AI Endpoint Testing</h1>
+
+<div class="grid two-col">
+  <section class="card">
+    <h2>Text Actions</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ text_form.as_p }}
+      <div class="row-buttons">
+        <button name="action" value="summarize" type="submit">Summarize</button>
+        <button name="action" value="flashcards" type="submit">Generate Flashcards</button>
+        <button name="action" value="quiz" type="submit">Generate Quiz</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Learning Plan</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ goals_form.as_p }}
+      <button name="action" value="learning-plan" type="submit">Generate Learning Plan</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Study Schedule</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ context_form.as_p }}
+      <button name="action" value="study-schedule" type="submit">Generate Study Schedule</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Output{% if result_label %}: {{ result_label }}{% endif %}</h2>
+    <pre class="output">{{ result_json }}</pre>
+  </section>
+</div>
+{% endblock %}
